@@ -1,24 +1,12 @@
 const express=require('express');
-
+const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const app=express();
 
-// The React development server runs on a separate origin. Allow it to use the
-// cookie-based session while keeping the production API origin configurable.
-const allowedOrigins = (process.env.FRONTEND_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173')
-    .split(',').map(origin => origin.trim());
-app.use((req, res, next) => {
-    const origin = req.headers.origin;
-    if (origin && allowedOrigins.includes(origin)) {
-        res.setHeader('Access-Control-Allow-Origin', origin);
-        res.setHeader('Access-Control-Allow-Credentials', 'true');
-        res.setHeader('Vary', 'Origin');
-        res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
-        res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-    }
-    if (req.method === 'OPTIONS') return res.sendStatus(204);
-    next();
-});
+app.use(cors({
+    origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173',
+    credentials: true,
+}));
 
 app.use(express.json());
 app.use(cookieParser());
