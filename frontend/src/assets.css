@@ -1,0 +1,24 @@
+.brand-icon img {
+  
+  width: 20px;
+  
+  height: 20px;
+}
+
+
+.intro-mark img {
+  
+  width: 26px;
+  
+  height: 26px;
+  
+  filter: brightness(0) saturate(100%) invert(83%) sepia(15%) saturate(645%) hue-rotate(88deg) brightness(91%) contrast(87%);
+}
+
+
+.account-icon img {
+  
+  width: 18px;
+  
+  height: 18px;
+}

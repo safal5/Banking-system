@@ -69,11 +69,11 @@ async function currentUser(req, res) {
       systemUser: findUser.systemUser,
     });
   } catch (err) {
-    if (err instanceof jwt.TokenExpiredError) {
+    
       return res
         .status(401)
         .json({ message: "session expired, please log in again" });
-    }
+    
 
     return res.status(401).json({ message: "invalid authentication token" });
   }
