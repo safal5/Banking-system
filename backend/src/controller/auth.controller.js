@@ -120,7 +120,7 @@ async function userLogin(req, res) {
     });
     res.cookie("refreshToken", refreshToken, {
       httpOnly: true,
-      sameSite: "strict",
+      sameSite: "none",
       secure: true,
       maxAge: 30 * 60 * 1000,
     });
@@ -172,7 +172,7 @@ async function getAccessToken(req, res) {
   await session.save();
   res.cookie("refreshToken", newRefreshToken, {
     httpOnly: true,
-    sameSite: "strict",
+    sameSite: "none",
     secure: true,
     maxAge: 30 * 60 * 1000,
   });
