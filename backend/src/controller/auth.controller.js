@@ -84,10 +84,7 @@ async function currentUser(req, res) {
       return res
         .status(401)
         .json({ message: "session expired, please log in again" });
-    
-
-    return res.status(401).json({ message: "invalid authentication token" });
-  }
+      }
 }
 
 async function userLogin(req, res) {
