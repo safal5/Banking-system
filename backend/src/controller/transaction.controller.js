@@ -18,6 +18,11 @@ if(!sender || !receiver){
         message:"Invalid sender or receiver"
     })
 }
+if(sender._id.equals(receiver._id)){
+    return res.status(400).json({
+        message:"Invalid transaction attempted:sender and receiver cannot be same"
+    })
+}
 
 const findidempotencykey= await transactionModel.findOne({idempotencykey})
 if(findidempotencykey){
@@ -121,10 +126,15 @@ if(!to || !idempotencykey || !amount){
     })
 }
 const userAccount=await accountModel.findById(to)
-if(!userAccount){
+if(!userAccount){ 
     return res.status(400).json({
         message:"Invalid account"
     })
+}
+if(userAccount._id.equals(systemAccount._id)){
+    return res.status(400).json({
+        message:"Invalid transaction attempted:sender and receiver cannot be same"
+    })  
 }
 const findidempotencykey=await transactionModel.findOne({idempotencykey})
 

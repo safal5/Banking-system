@@ -8,6 +8,7 @@ const sessionModel = require("../models/session.model");
 const { generateOtp, getOtpHtml } = require("../utils/utils");
 
 async function userRegister(req, res) {
+try{
   const { username, email, password } = req.body;
   const userExists = await userModel.findOne({ email });
   if (userExists) {
@@ -35,13 +36,23 @@ async function userRegister(req, res) {
   });
   const otpHtml = getOtpHtml(otp);
 
-  await verifyEmail(email, otp, otpHtml);
-
+  try{
+    await verifyEmail(email, otp, otpHtml);
+  }catch(err){
+    return res.status(500).json({
+      message:"Failed to send OTP. Please try again later.",
+    });
+  }
   res.status(201).json({
     message:
       "user successfully created. Please verify your email using the OTP sent to your email address",
     user,
   });
+  }catch(err){
+   return res.status(500).json({
+      message:"Registration failed. If your account was created, sign in and resend the OTP.",
+  })
+}
 }
 
 async function currentUser(req, res) {
