@@ -2,7 +2,7 @@ import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Check, CircleHelp, Copy, C
 import BrandMark from '../components/BrandMark.jsx';
 import Sidebar from '../components/Sidebar.jsx';
 import TopBar from '../components/TopBar.jsx';
-import { money, TODAY } from '../utils/formatters.js';
+import { dateTime, money, TODAY } from '../utils/formatters.js';
 import useDashboard from '../hooks/useDashboard.js';
 
 export default function DashboardPage() {
@@ -13,7 +13,7 @@ export default function DashboardPage() {
   return <div className="app-shell">
     <Sidebar user={user} busy={busy} onLogout={logout} onLogoutAll={logoutAll} />
 
-    <main className="main-content">
+    <main className="main-content" id="home">
       <TopBar user={user} />
 
       <div className="content-wrap">
@@ -43,7 +43,7 @@ export default function DashboardPage() {
           </section>
           <section className="history-card">
             <div className="section-heading"><div><span className="eyebrow">ACTIVITY</span><h3>Transaction history</h3></div><button className="history-refresh" type="button" onClick={loadTransactions} disabled={historyLoading}>{historyLoading ? 'Loading…' : 'Refresh'}</button></div>
-            {historyLoading && transactions.length === 0 ? <p className="history-message">Loading transactions…</p> : historyError ? <p className="history-message error">{historyError} <button type="button" onClick={loadTransactions}>Try again</button></p> : transactions.length === 0 ? <p className="history-message">No transactions yet.</p> : <div className="transaction-list">{transactions.map(transaction => <div className="transaction-row" key={transaction._id}><span className={`transaction-direction ${transaction.direction}`} aria-hidden="true">{transaction.direction === 'received' ? <ArrowDownLeft size={17} /> : <ArrowUpRight size={17} />}</span><div className="transaction-details"><strong>{transaction.direction === 'received' ? 'Received from' : 'Sent to'} {transaction.counterparty?.username || transaction.counterparty?.accountId || 'Account'}</strong><small>{new Date(transaction.createdAt).toLocaleString()}</small></div><div className={`transaction-value ${transaction.direction}`}><strong>{transaction.direction === 'received' ? '+' : '−'}{money(transaction.amount)}</strong><small>{transaction.status}</small></div></div>)}</div>}
+            {historyLoading && transactions.length === 0 ? <p className="history-message">Loading transactions…</p> : historyError ? <p className="history-message error">{historyError} <button type="button" onClick={loadTransactions}>Try again</button></p> : transactions.length === 0 ? <p className="history-message">No transactions yet.</p> : <div className="transaction-list">{transactions.map(transaction => <div className="transaction-row" key={transaction._id}><span className={`transaction-direction ${transaction.direction}`} aria-hidden="true">{transaction.direction === 'received' ? <ArrowDownLeft size={17} /> : <ArrowUpRight size={17} />}</span><div className="transaction-details"><strong>{transaction.direction === 'received' ? 'Received from' : 'Sent to'} {transaction.counterparty?.username || transaction.counterparty?.accountId || 'Account'}</strong><small>{dateTime(transaction.createdAt)}</small></div><div className={`transaction-value ${transaction.direction}`}><strong>{transaction.direction === 'received' ? '+' : '−'}{money(transaction.amount)}</strong><small>{transaction.status}</small></div></div>)}</div>}
           </section>
         </>}
         <footer>© 2026 ABC Bank <span>•</span> Simple, secure banking</footer>
